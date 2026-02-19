@@ -1,5 +1,10 @@
 <div class="container my-5">
-    <h1 class="text-center mb-5 fw-bold text-primary">Kutatók</h1>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold">Kutatók</h1>
+
+        <button type="button" class="btn btn-success" (click)="startShowModal()">
+            <i class="bi bi-plus-lg"></i> Új kutató hozzáadása</button>
+    </div>
 
     <table class="table table-bordered table-striped researcher-table">
         <thead class="table-primary text-center">
@@ -24,3 +29,47 @@
         </tbody>
     </table>
 </div>
+
+@if (showModal) {
+  <div class="modal" tabindex="-1" style="display: block" role="dialog">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Új kutató hozzáadása</h5>
+          <button type="button" class="close" aria-label="Close" (click)="startCloseModal()">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <form [formGroup]="researcherForm" (ngSubmit)="startSave()" id="researcherForm">
+            <div class="form-group">
+              <label for="full_name">Teljes név</label>
+              <input type="text" class="form-control" id="full_name" formControlName="full_name">
+            </div>
+
+            <div class="form-group">
+              <label for="affiliation">Tagság</label>
+              <input type="text" class="form-control" id="affiliation" formControlName="affiliation">
+            </div>
+
+            <div class="form-group">
+              <label for="experience_years">Tapasztalat (év)</label>
+              <input type="number" class="form-control" id="experience_years" formControlName="experience_years">
+            </div>
+
+            <div class="form-group">
+              <label for="specialization">Szakterület</label>
+              <input type="text" class="form-control" id="specialization" formControlName="specialization">
+            </div>
+          </form> 
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="startCloseModal()">Bezárás</button>
+          <button type="button" class="btn btn-primary" (click)="startSave()">Mentés</button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

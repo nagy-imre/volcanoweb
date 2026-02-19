@@ -16,9 +16,10 @@ export class Researcher {
   protected researchers: any;
   protected showModal = false;
   protected researcherForm = this.builder.group({
-    name: '',
-    email: '',
-    field: ''
+    full_name: '',
+    affiliation: '',
+    experience_years: '',
+    specialization: '',
   });
 
   ngOnInit() {
