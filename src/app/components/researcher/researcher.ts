@@ -1,4 +1,14 @@
-import { Component, inject } from '@angular/core';
+// 
+// File: researcher.ts
+// Author: Nagy Imre
+// Copyright: 2026, Nagy Imre
+// Group: II-E
+// Date: 2026-02-19
+// Github: https://github.com/nagy-imre
+// Licenc: GNU GPL
+// 
+
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ResearcherService } from '../../researcher';
 
@@ -22,18 +32,23 @@ export class Researcher {
     specialization: '',
   });
 
-  ngOnInit() {
+  constructor(private cdr: ChangeDetectorRef) {}
+
+  ngOnInit(): void {
+    console.log('Komponens init');
     this.getResearchers();
   }
 
   getResearchers() {
-    return this.api.getResearchers().subscribe({
+    this.api.getResearchers().subscribe({
       next: (result: any) => {
-        console.log(result)
+        console.log('Result jött', result)
         this.researchers = result.data;
+        console.log('Kutatók betöltve', this.researchers)
+        this.cdr.detectChanges();
       },
       error: (err: any) => {
-        console.error(err)
+        console.error('Betöltési hiba',err)
       }
     });
   }
