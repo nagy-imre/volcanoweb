@@ -1,1 +1,26 @@
-<p>researcher works!</p>
+<div class="container my-5">
+    <h1 class="text-center mb-5 fw-bold text-primary">Kutatók</h1>
+
+    <table class="table table-bordered table-striped researcher-table">
+        <thead class="table-primary text-center">
+            <tr>
+                <th>ID</th>
+                <th>Teljes név</th>
+                <th>Tagság</th>
+                <th>Tapasztalat (év)</th>
+                <th>Szakterület</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (researcher of researchers; track researcher.id) {
+                <tr>
+                    <td class="text-center align-middle"> {{researcher.id}}</td>
+                    <td class="text-center align-middle"> {{researcher.full_name}}</td>
+                    <td class="text-center align-middle"> {{researcher.affiliation}}</td>
+                    <td class="text-center align-middle"> {{researcher.experience_years}}</td>
+                    <td class="text-center align-middle"> {{researcher.specialization}}</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
